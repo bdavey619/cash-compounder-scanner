@@ -1,7 +1,7 @@
 {
  "meta": {
-  "asof": "2026-12-03",
-  "generated": "2026-12-03 22:42 UTC",
+  "asof": "2026-12-04",
+  "generated": "2026-12-04 11:55 UTC",
   "config": {
    "COMMODITY_SIC": [
     [
@@ -67,7 +67,7 @@
    "universe": 7956,
    "has_data_and_quality": 268,
    "price_missing": 0,
-   "quality": 184,
+   "quality": 183,
    "financials_excluded": 53,
    "lookup": 1398,
    "triggered": 16,
@@ -77,10 +77,10 @@
    "yield_leaders": 36
   },
   "market": {
-   "median_yield": 0.0466,
+   "median_yield": 0.0468,
    "rf": 0.0507,
-   "n": 184,
-   "above_record": 0.62,
+   "n": 183,
+   "above_record": 0.617,
    "hist": {
     "dates": [
      "2014-01-31",
@@ -709,7 +709,7 @@
     "typical": 0.0456,
     "low": 0.0368,
     "high": 0.0559,
-    "pct_cheaper_than": 0.539
+    "pct_cheaper_than": 0.565
    }
   },
   "rates": {
@@ -721,7 +721,7 @@
   },
   "track": {
    "started": "2026-11-09",
-   "asof": "2026-12-03",
+   "asof": "2026-12-04",
    "n": 227,
    "groups": [
     {
@@ -855,31 +855,17 @@
    }
   },
   "changes": {
-   "prev_date": "2026-12-02",
+   "prev_date": "2026-12-03",
    "new": {
     "yield": [],
-    "shortlist": [
-     "LRN"
-    ],
-    "watchlist": [
-     "HRB"
-    ],
-    "triggered": [
-     "CRM",
-     "DOCS",
-     "DXCM",
-     "FISV",
-     "NOW"
-    ]
+    "shortlist": [],
+    "watchlist": [],
+    "triggered": []
    },
    "dropped": {
     "yield": [],
-    "shortlist": [
-     "HRB"
-    ],
-    "watchlist": [
-     "LRN"
-    ],
+    "shortlist": [],
+    "watchlist": [],
     "triggered": []
    }
   },
@@ -3371,9 +3357,7 @@
    "ticker": "LRN",
    "name": "Stride, Inc.",
    "cik": 1157408,
-   "new_in": [
-    "shortlist"
-   ],
+   "new_in": [],
    "fcf_yield": 0.1403,
    "fcf_base_bn": 0.297,
    "base_kind": "normalized",
@@ -4354,9 +4338,7 @@
    "ticker": "HRB",
    "name": "H&R BLOCK INC",
    "cik": 12659,
-   "new_in": [
-    "watchlist"
-   ],
+   "new_in": [],
    "fcf_yield": 0.1246,
    "fcf_base_bn": 0.7177,
    "base_kind": "latest",
@@ -10187,9 +10169,7 @@
    "ticker": "FISV",
    "name": "FISERV INC",
    "cik": 798354,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.094,
    "fcf_base_bn": 2.758,
    "base_kind": "latest",
@@ -13439,9 +13419,7 @@
    "ticker": "LRN",
    "name": "Stride, Inc.",
    "cik": 1157408,
-   "new_in": [
-    "shortlist"
-   ],
+   "new_in": [],
    "fcf_yield": 0.1403,
    "fcf_base_bn": 0.297,
    "base_kind": "normalized",
@@ -14385,9 +14363,7 @@
    "ticker": "DXCM",
    "name": "DEXCOM INC",
    "cik": 1093557,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0354,
    "fcf_base_bn": 0.45,
    "base_kind": "normalized",
@@ -15045,9 +15021,7 @@
    "ticker": "FISV",
    "name": "FISERV INC",
    "cik": 798354,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.094,
    "fcf_base_bn": 2.758,
    "base_kind": "latest",
@@ -15366,9 +15340,7 @@
    "ticker": "CRM",
    "name": "Salesforce, Inc.",
    "cik": 1108524,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0763,
    "fcf_base_bn": 7.1745,
    "base_kind": "normalized",
@@ -15696,9 +15668,7 @@
    "ticker": "DOCS",
    "name": "Doximity, Inc.",
    "cik": 1516513,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0296,
    "fcf_base_bn": 0.158,
    "base_kind": "latest",
@@ -16021,9 +15991,7 @@
    "ticker": "NOW",
    "name": "ServiceNow, Inc.",
    "cik": 1373715,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0266,
    "fcf_base_bn": 2.427,
    "base_kind": "latest",
@@ -19765,9 +19733,7 @@
    "ticker": "HRB",
    "name": "H&R BLOCK INC",
    "cik": 12659,
-   "new_in": [
-    "watchlist"
-   ],
+   "new_in": [],
    "fcf_yield": 0.1246,
    "fcf_base_bn": 0.7177,
    "base_kind": "latest",
@@ -34770,9 +34736,7 @@
    "ticker": "CRM",
    "name": "Salesforce, Inc.",
    "cik": 1108524,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0763,
    "fcf_base_bn": 7.1745,
    "base_kind": "normalized",
@@ -39215,9 +39179,7 @@
    "ticker": "NOW",
    "name": "ServiceNow, Inc.",
    "cik": 1373715,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0266,
    "fcf_base_bn": 2.427,
    "base_kind": "latest",
@@ -45719,12 +45681,12 @@
     "margin_avg": 0.18252589380086884,
     "margin_years": 6
    },
-   "mcap": 56099364715.48004,
+   "mcap": 56099759031.5036,
    "sector": "Healthcare",
    "sic_desc": "In Vitro & In Vivo Diagnostic Substances",
-   "price": 712.04,
+   "price": 712.05,
    "price_date": "2026-12-03",
-   "chg_5d": 0.0036,
+   "chg_5d": 0.0037,
    "rel_chg_5d": -0.0277,
    "off_1m_high": -0.0123,
    "rel_dd": 0.0237,
@@ -45897,7 +45859,7 @@
     709.24,
     709.84,
     720.92,
-    712.045
+    712.05
    ],
    "fcf_history": [
     {
@@ -51431,9 +51393,7 @@
    "ticker": "DXCM",
    "name": "DEXCOM INC",
    "cik": 1093557,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0354,
    "fcf_base_bn": 0.45,
    "base_kind": "normalized",
@@ -51761,9 +51721,7 @@
    "ticker": "FISV",
    "name": "FISERV INC",
    "cik": 798354,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.094,
    "fcf_base_bn": 2.758,
    "base_kind": "latest",
@@ -66366,334 +66324,6 @@
    ]
   },
   {
-   "ticker": "TECH",
-   "name": "BIO-TECHNE Corp",
-   "cik": 842023,
-   "new_in": [],
-   "fcf_yield": 0.0231,
-   "fcf_base_bn": 0.2651,
-   "base_kind": "latest",
-   "math": {
-    "basis": "TTM",
-    "end": "2026-09-30",
-    "ocf": 337601000,
-    "capex": 29404000,
-    "sbc": 43090000,
-    "revenue": 1228196000,
-    "rev_estimated": false,
-    "parts": {
-     "ocf": {
-      "fy": 292073000,
-      "fy_end": "2026-06-30",
-      "ytd": 73113000,
-      "ytd_start": "2026-07-01",
-      "ytd_end": "2026-09-30",
-      "prior": 27585000,
-      "prior_start": "2025-07-01",
-      "prior_end": "2025-09-30"
-     },
-     "capex": {
-      "fy": 28850000,
-      "fy_end": "2026-06-30",
-      "ytd": 5917000,
-      "ytd_start": "2026-07-01",
-      "ytd_end": "2026-09-30",
-      "prior": 5363000,
-      "prior_start": "2025-07-01",
-      "prior_end": "2025-09-30"
-     },
-     "sbc": {
-      "fy": 41365000,
-      "fy_end": "2026-06-30",
-      "ytd": 13407000,
-      "ytd_start": "2026-07-01",
-      "ytd_end": "2026-09-30",
-      "prior": 11682000,
-      "prior_start": "2025-07-01",
-      "prior_end": "2025-09-30"
-     },
-     "rev": {
-      "fy": 1215039000,
-      "fy_end": "2026-06-30",
-      "ytd": 299712000,
-      "ytd_start": "2026-07-01",
-      "ytd_end": "2026-09-30",
-      "prior": 286555000,
-      "prior_start": "2025-07-01",
-      "prior_end": "2025-09-30"
-     }
-    },
-    "cash": 350036000,
-    "cash_date": "2026-09-30",
-    "sti": 0,
-    "sti_date": "2025-03-31",
-    "ltd": null,
-    "ltd_date": null,
-    "equity": 2165689000,
-    "equity_date": "2026-09-30",
-    "shares": 157090727.0,
-    "shares_date": "2026-11-02",
-    "shares_src": "cover page of the latest filing",
-    "first_fy": "2024-06-30",
-    "first_fcf": 198062000,
-    "first_rev": 1159060000,
-    "yrs": 2.2505133470225873,
-    "sh_first": 160774000,
-    "sh_last": 157009000,
-    "sh_first_fy": "2024-06-30",
-    "sh_last_fy": "2026-06-30",
-    "sh_yrs": 1.998631074606434,
-    "rows": [
-     {
-      "fy_end": "2023-06-30",
-      "ocf": 254393000,
-      "capex": 38244000,
-      "sbc": 39230000,
-      "revenue": 1136702000,
-      "fcf": 176919000,
-      "diluted": 161855000
-     },
-     {
-      "fy_end": "2024-06-30",
-      "ocf": 298981000,
-      "capex": 62877000,
-      "sbc": 38042000,
-      "revenue": 1159060000,
-      "fcf": 198062000,
-      "diluted": 160774000
-     },
-     {
-      "fy_end": "2025-06-30",
-      "ocf": 287556000,
-      "capex": 31006000,
-      "sbc": 40833000,
-      "revenue": 1219635000,
-      "fcf": 215717000,
-      "diluted": 159717000
-     },
-     {
-      "fy_end": "2026-06-30",
-      "ocf": 292073000,
-      "capex": 28850000,
-      "sbc": 41365000,
-      "revenue": 1215039000,
-      "fcf": 221858000,
-      "diluted": 157009000
-     }
-    ],
-    "fcf_avg3": 211879000.0,
-    "margin_avg": 0.19657952402407766,
-    "margin_years": 6
-   },
-   "mcap": 11466051828.148003,
-   "sector": "Healthcare",
-   "sic_desc": "Biological Products, (No Diagnostic Substances)",
-   "price": 72.99,
-   "price_date": "2026-12-02",
-   "chg_5d": 0.0025,
-   "rel_chg_5d": -0.0289,
-   "off_1m_high": 0.0,
-   "rel_dd": 0.036,
-   "high_1m_date": "2026-12-01",
-   "flag_drawdown": false,
-   "earnings_in_window": null,
-   "off_52w_high": 0.0,
-   "mcap_bn": 11.47,
-   "fcf_bn": 0.265,
-   "fy_end": "2026-06-30",
-   "fcf_basis": "TTM",
-   "fcf_period_end": "2026-09-30",
-   "fy_fcf_bn": 0.222,
-   "fcf_avg3_bn": 0.212,
-   "volatile": false,
-   "peak_margin": false,
-   "margin_avg": 0.1966,
-   "margin_years": 6,
-   "fcf_norm_bn": 0.241,
-   "p_fcf": 43.3,
-   "pe": 156.2,
-   "ni_bn": 0.073,
-   "ni_end": "2025-06-30",
-   "hi52": 72.99,
-   "hi52_date": "2026-12-01",
-   "fcf_q": [
-    {
-     "end": "2025-06-30",
-     "fcf_bn": 0.216,
-     "rev_bn": 1.22
-    },
-    {
-     "end": "2025-09-30",
-     "fcf_bn": 0.182,
-     "rev_bn": 1.217
-    },
-    {
-     "end": "2025-12-31",
-     "fcf_bn": 0.181,
-     "rev_bn": 1.216
-    },
-    {
-     "end": "2026-03-31",
-     "fcf_bn": 0.229,
-     "rev_bn": 1.211
-    },
-    {
-     "end": "2026-06-30",
-     "fcf_bn": 0.222,
-     "rev_bn": 1.215
-    },
-    {
-     "end": "2026-09-30",
-     "fcf_bn": 0.265,
-     "rev_bn": 1.228
-    }
-   ],
-   "why_not": null,
-   "fcf_margin_raw": 0.2159,
-   "net_cash_bn": 0.35,
-   "fcf_margin": 0.2159,
-   "cash_roc": 0.1224,
-   "fcf_cagr": 0.1383,
-   "rev_cagr": 0.0261,
-   "fcf_ps_cagr": 0.1519,
-   "rev_ps_cagr": 0.0383,
-   "share_cagr": -0.0118,
-   "sbc_bn": 0.043,
-   "sbc_pct_rev": 0.0351,
-   "risk_premium": 0.0,
-   "risk_why": [],
-   "required_return": 0.0907,
-   "ref_g": 0.0383,
-   "implied_g": 0.1487,
-   "implied_g_ttm": 0.1487,
-   "gap": 0.1104,
-   "insider_buyers": [],
-   "insider_value": 0,
-   "flag_drop": false,
-   "flag_cluster": false,
-   "flag_gap": false,
-   "score": 1.44,
-   "spark": [
-    72.07,
-    72.03,
-    72.03,
-    72.09,
-    72.14,
-    72.09,
-    72.0,
-    71.9,
-    72.29,
-    72.12,
-    72.15,
-    72.23,
-    72.17,
-    72.4,
-    72.39,
-    72.22,
-    72.48,
-    72.28,
-    72.32,
-    72.39,
-    72.33,
-    72.38,
-    72.47,
-    72.35,
-    72.31,
-    72.18,
-    72.3,
-    72.45,
-    72.43,
-    72.31,
-    72.25,
-    72.08,
-    72.12,
-    72.27,
-    72.34,
-    72.33,
-    72.41,
-    72.37,
-    72.47,
-    72.55,
-    72.52,
-    72.57,
-    72.61,
-    72.51,
-    72.38,
-    72.47,
-    72.4,
-    72.4,
-    72.58,
-    72.43,
-    72.53,
-    72.45,
-    72.46,
-    72.56,
-    72.48,
-    72.5,
-    72.52,
-    72.57,
-    72.49,
-    72.58,
-    72.64,
-    72.62,
-    72.55,
-    72.69,
-    72.6,
-    72.69,
-    72.71,
-    72.66,
-    72.67,
-    72.66,
-    72.73,
-    72.66,
-    72.78,
-    72.83,
-    72.82,
-    72.8,
-    72.84,
-    72.8,
-    72.79,
-    72.63,
-    72.75,
-    72.7,
-    72.67,
-    72.8,
-    72.81,
-    72.65,
-    72.82,
-    72.88,
-    72.99,
-    72.99
-   ],
-   "fcf_history": [
-    {
-     "fy_end": "2023-06-30",
-     "fcf_bn": 0.177,
-     "ttm": false
-    },
-    {
-     "fy_end": "2024-06-30",
-     "fcf_bn": 0.198,
-     "ttm": false
-    },
-    {
-     "fy_end": "2025-06-30",
-     "fcf_bn": 0.216,
-     "ttm": false
-    },
-    {
-     "fy_end": "2026-06-30",
-     "fcf_bn": 0.222,
-     "ttm": false
-    },
-    {
-     "fy_end": "2026-09-30",
-     "fcf_bn": 0.265,
-     "ttm": true
-    }
-   ]
-  },
-  {
    "ticker": "PNR",
    "name": "PENTAIR plc",
    "cik": 77360,
@@ -74903,9 +74533,7 @@
    "ticker": "HRB",
    "name": "H&R BLOCK INC",
    "cik": 12659,
-   "new_in": [
-    "watchlist"
-   ],
+   "new_in": [],
    "fcf_yield": 0.1246,
    "fcf_base_bn": 0.7177,
    "base_kind": "latest",
@@ -75564,9 +75192,7 @@
    "ticker": "DOCS",
    "name": "Doximity, Inc.",
    "cik": 1516513,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0296,
    "fcf_base_bn": 0.158,
    "base_kind": "latest",
@@ -80404,9 +80030,7 @@
    "ticker": "LRN",
    "name": "Stride, Inc.",
    "cik": 1157408,
-   "new_in": [
-    "shortlist"
-   ],
+   "new_in": [],
    "fcf_yield": 0.1403,
    "fcf_base_bn": 0.297,
    "base_kind": "normalized",
