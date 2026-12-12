@@ -161,6 +161,9 @@ GLOSSARY = {
     "drop": ("Fell sharply this week", "Dropped a lot lately", "The share price fell at least 10 points more than the market in a week, or 15 points more from its 1-month high."),
     "gap": ("Priced below its record", "Price bets on a slowdown", "The price only makes sense if growth slows a lot compared with the company's own past."),
     "insiders": ("Insider buying", "Bosses buying shares", "At least two of the company's own executives or directors bought shares with their own money this week."),
+    "shortlist": ("Shortlist", "Shortlist",
+                  "Fell sharply (or insiders bought) AND the price bets on slower growth than the company's own record, both at once. Usually 0–7 companies, and it changes often."),
+    "Shortlist": ("Shortlist", "Shortlist", "On the shortlist: it fell sharply (or insiders bought) and the price bets on slower growth than its record."),
     "all": ("All quality", "All strong cash businesses", "Every company that passes the cash tests, cheap or not."),
     "Cyclical": ("Cyclical", "Boom-and-bust", "Its cash swings a lot with the economy, so the price's bet starts from a 3-year average and it has to clear a higher bar."),
     "Peak margins": ("Peak margins", "Unusually good year", "It's keeping far more cash per $1 of sales than usual, so the price's bet starts from a normal year instead."),
@@ -224,6 +227,9 @@ def company_payload(r: dict, ec: dict, rank: int) -> dict:
     """Everything the ranking and the company page need for one company."""
     fl = r
     tags = []
+    shortlisted = bool((fl.get("flag_drop") or fl.get("flag_drawdown") or fl.get("flag_cluster")) and fl.get("flag_gap"))
+    if shortlisted:
+        tags.append(["Shortlist", "new"])
     if r.get("flag_drop") or r.get("flag_drawdown"):
         tags.append(["Fell sharply", ""])
     if r.get("flag_cluster"):
@@ -244,7 +250,7 @@ def company_payload(r: dict, ec: dict, rank: int) -> dict:
         "net": r["net_cash_bn"], "sbc": r.get("sbc_pct_rev"), "fcf": r["fcf_bn"], "basis": r["fcf_basis"],
         "end": r["fcf_period_end"], "spark": r.get("spark") or [],
         "lists": {"leaders": False, "drop": bool(fl.get("flag_drop") or fl.get("flag_drawdown")),
-                  "insiders": bool(fl.get("flag_cluster")), "gap": bool(fl.get("flag_gap"))},
+                  "insiders": bool(fl.get("flag_cluster")), "gap": bool(fl.get("flag_gap")), "shortlist": shortlisted},
         "isNew": "yield" in (r.get("new_in") or []), "tags": tags,
         "bases": ec["bases"], "defaultBase": ec["defaultBase"], "hist": ec["hist"],
         "premium": ec["riskPremium"], "premiumWhy": ec["riskWhy"],

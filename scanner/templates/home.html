@@ -255,7 +255,7 @@ drawMarket();
 let mt; window.addEventListener('resize', () => { clearTimeout(mt); mt = setTimeout(() => { drawMarket(); const M = META.market || {}; if (M.hist) chartMarket(M.hist, M.median_yield, R.rf, 'mchart2', true); }, 150); });
 document.getElementById('aboutbtn').onclick = () => { const d = document.getElementById('about'), b = document.getElementById('aboutbtn'), o = d.hidden; d.hidden = !o; b.setAttribute('aria-expanded', o); if (o) drawMarket(); };
 
-const LISTS = [['leaders', c => c.lists.leaders], ['all', c => true], ['drop', c => c.lists.drop], ['gap', c => c.lists.gap], ['insiders', c => c.lists.insiders]];
+const LISTS = [['shortlist', c => c.lists.shortlist], ['leaders', c => c.lists.leaders], ['all', c => true], ['drop', c => c.lists.drop], ['gap', c => c.lists.gap], ['insiders', c => c.lists.insiders]];
 const COLS = [['rank', c => c.rank, 1], ['t', c => c.t, 1], ['sector', c => c.sector, 1], ['yld', c => c.yld, -1], ['pfcf', c => c.pfcf, 1],
   ['margin', c => c.margin, -1], ['rec', c => c.rec, -1], ['impl', c => c.impl, 1], ['mcap', c => c.mcap, -1], ['m1', c => c.m1, 1], ['notes', null, 0]];
 const colLabel = k => k === 'rank' ? '#' : k === 't' ? 'Company' : k === 'notes' ? 'Notes' : CC.L(k);
@@ -276,6 +276,9 @@ function rowsNow() {
     return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.dir; });
   return rs;
 }
+const emptyMsg = () => state.list === 'shortlist' && !state.q && !state.sector
+  ? 'Nothing on the shortlist today. It takes a sharp fall and a price below the company’s own record at the same time, so some days it’s empty.'
+  : 'No companies match.';
 function render() {
   save();
   document.getElementById('chips').innerHTML = LISTS.map(([id, f]) =>
@@ -307,13 +310,13 @@ function render() {
     <td class="acc" style="font-weight:600">${pct(c.impl)}</td>
     <td>${money(c.mcap)}</td>
     <td class="${c.m1 != null && c.m1 <= -0.10 ? 'down' : 'muted'}" style="${c.m1 != null && c.m1 <= -0.10 ? 'font-weight:600' : ''}">${pct(c.m1)}</td>
-    <td>${tags(c)}</td></tr>`).join('') || `<tr><td colspan="11" class="muted" style="text-align:left;padding:24px 18px">No companies match.</td></tr>`;
+    <td>${tags(c)}</td></tr>`).join('') || `<tr><td colspan="11" class="muted" style="text-align:left;padding:24px 18px">${emptyMsg()}</td></tr>`;
   document.querySelectorAll('#tbody tr[data-t]').forEach(tr => tr.onclick = e => { if (e.target.tagName !== 'A') location.href = 'company.html#' + tr.dataset.t; });
   document.getElementById('cards').innerHTML = rs.map(c => `<a class="card cardrow" href="company.html#${c.t}">
       <span class="faint" style="width:22px;font-size:12px">${c.rank}</span>
       <span style="flex:1;min-width:0"><span style="font-weight:700">${c.t}</span> <span class="muted" style="font-size:13px">${esc(c.name)}</span>
-        <span style="display:block;margin-top:5px">${(l => l ? `<span class="cue ${l[0]}">${l[1]}</span>` : '')(absLabel(c))}</span></span></span>
-      <span style="text-align:right"><b style="font-size:17px">${CC.mode === 'plain' && c.yld != null ? Math.round(c.yld * 100) + '¢' : pl(c.yld)}</b><span class="faint" style="display:block;font-size:11px">${CC.mode === 'plain' ? 'cash per $1' : 'FCF yield'}</span></span></a>`).join('');
+        <span style="display:block;margin-top:5px">${c.lists.shortlist ? '<span class="tag new">Shortlist</span> ' : ''}${(l => l ? `<span class="cue ${l[0]}">${l[1]}</span>` : '')(absLabel(c))}</span></span></span>
+      <span style="text-align:right"><b style="font-size:17px">${CC.mode === 'plain' && c.yld != null ? Math.round(c.yld * 100) + '¢' : pl(c.yld)}</b><span class="faint" style="display:block;font-size:11px">${CC.mode === 'plain' ? 'cash per $1' : 'FCF yield'}</span></span></a>`).join('') || `<p class="muted" style="padding:16px 4px;font-size:14px">${emptyMsg()}</p>`;
   const lst = LISTS.find(l => l[0] === state.list);
   document.getElementById('footnote').innerHTML = CC.mode === 'plain'
     ? `Showing ${rs.length} of ${all.length} · tap a company for its story`
