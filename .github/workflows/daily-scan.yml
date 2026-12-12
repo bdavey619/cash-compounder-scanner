@@ -54,7 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           mkdir -p data && cp site/results.json data/latest.json
-          git add track/ledger.json data/latest.json
+          git add track/ledger.json track/bets.json data/latest.json
           if git diff --cached --quiet; then echo "track record unchanged"; exit 0; fi
           git commit -m "Track record: $(date -u +%F)"
           # If another run saved first, this (newer) run's files win; then retry the push

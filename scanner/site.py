@@ -87,11 +87,11 @@ background:var(--card,#fff);border:1px solid var(--border,#E6E6E1);border-radius
 .cc-modebar{padding:10px 16px 0}}
 """
 
-PAGES = [("learn.html", "Start here"), ("index.html", "Today"), ("backtest/", "Backtest"), ("track.html", "Track record"), ("method.html", "Method")]
+PAGES = [("learn.html", "Start here"), ("index.html", "Today"), ("track.html", "Does it work?"), ("method.html", "Method")]
 
 
 SEARCH_HTML = r"""<div class="cc-find" role="search"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-<input type="search" id="cc-q" placeholder="Look up any company" aria-label="Look up a company by ticker or name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cc-res">
+<input type="search" id="cc-q" placeholder="What is any price betting on?" aria-label="Look up a company by ticker or name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cc-res">
 <ul id="cc-res" role="listbox" hidden></ul></div>
 <script>(function(){
 const P='__PREFIX__';let idx=null,sel=0,hits=[];
@@ -159,11 +159,11 @@ GLOSSARY = {
     "quality": ("Quality universe", "Strong cash businesses",
                 "Companies that kept at least 15¢ of every $1 of sales as spare cash over the last 12 months, made spare cash in each of the last three years, and earn at least 10% a year on the money invested in them."),
     "drop": ("Fell sharply this week", "Dropped a lot lately", "The share price fell at least 10 points more than the market in a week, or 15 points more from its 1-month high."),
-    "gap": ("Priced below its record", "Price bets on a slowdown", "The price only makes sense if growth slows a lot compared with the company's own past."),
+    "gap": ("Priced below its record", "Priced below its record", "The price only makes sense if growth slows a lot compared with the company's own past."),
     "insiders": ("Insider buying", "Bosses buying shares", "At least two of the company's own executives or directors bought shares with their own money this week."),
-    "shortlist": ("Shortlist", "Shortlist",
-                  "Fell sharply (or insiders bought) AND the price bets on slower growth than the company's own record, both at once. Usually 0–7 companies, and it changes often."),
-    "Shortlist": ("Shortlist", "Shortlist", "On the shortlist: it fell sharply (or insiders bought) and the price bets on slower growth than its record."),
+    "shortlist": ("Bet just shrank", "Bet just shrank",
+                  "The price fell sharply (or insiders bought), and the bet is now below the company's own growth record. Usually 0–7 companies, and it changes often."),
+    "Bet just shrank": ("Bet just shrank", "Bet just shrank", "The price fell sharply (or insiders bought), and the bet is now below the company's own growth record."),
     "all": ("All quality", "All strong cash businesses", "Every company that passes the cash tests, cheap or not."),
     "Cyclical": ("Cyclical", "Boom-and-bust", "Its cash swings a lot with the economy, so the price's bet starts from a 3-year average and it has to clear a higher bar."),
     "Peak margins": ("Peak margins", "Unusually good year", "It's keeping far more cash per $1 of sales than usual, so the price's bet starts from a normal year instead."),
@@ -229,7 +229,7 @@ def company_payload(r: dict, ec: dict, rank: int) -> dict:
     tags = []
     shortlisted = bool((fl.get("flag_drop") or fl.get("flag_drawdown") or fl.get("flag_cluster")) and fl.get("flag_gap"))
     if shortlisted:
-        tags.append(["Shortlist", "new"])
+        tags.append(["Bet just shrank", "new"])
     if r.get("flag_drop") or r.get("flag_drawdown"):
         tags.append(["Fell sharply", ""])
     if r.get("flag_cluster"):
@@ -273,7 +273,7 @@ def build(data: dict, explorer_company) -> tuple[list, dict]:
         cos.append(p)
     m = data["meta"]
     meta = {"asof": m["asof"], "funnel": m["funnel"], "rates": m.get("rates", {}), "regime": m.get("regime"), "market": m.get("market"),
-            "track": m.get("track", {}), "changes": m.get("changes", {}),
+            "track": m.get("track", {}), "changes": m.get("changes", {}), "bets_prev": m.get("bets_prev"),
             "rules": {k: m["config"][k] for k in ("MIN_FCF_MARGIN", "MIN_MARKET_CAP_USD", "MIN_REVENUE_USD", "MIN_CASH_RETURN_ON_CAPITAL",
                                                   "MIN_POSITIVE_FCF_YEARS", "DROP_THRESHOLD", "DRAWDOWN_THRESHOLD", "MIN_CLUSTER_BUYERS",
                                                   "MAX_IMPLIED_GROWTH", "GAP_THRESHOLD", "REQUIRED_RETURN", "EQUITY_PREMIUM",
@@ -326,5 +326,5 @@ def write_site(out_dir: Path, data: dict, explorer_company, lookup=()) -> None:
     (out_dir / "index.html").write_text(_fill("home.html", "Today", cos, meta, toggle=True))
     (out_dir / "company.html").write_text(_fill("company.html", "Today", cos, meta, toggle=True))
     (out_dir / "learn.html").write_text(_fill("learn.html", "Start here", [], meta))
-    (out_dir / "track.html").write_text(_fill("track.html", "Track record", [], meta))
+    (out_dir / "track.html").write_text(_fill("track.html", "Does it work?", [], meta))
     (out_dir / "method.html").write_text(_fill("method.html", "Method", [], meta))

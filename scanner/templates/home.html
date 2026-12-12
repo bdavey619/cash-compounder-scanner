@@ -61,16 +61,54 @@ table.rank td:nth-child(3){max-width:150px;overflow:hidden;text-overflow:ellipsi
 .cardrow .cue{font-size:11.5px;padding:2px 8px}
 @media (max-width:1000px){.story{grid-template-columns:1fr;gap:12px;margin-bottom:20px}}
 @media (max-width:600px){.sv{padding:18px}.sv .sa{font-size:19.5px}.sa{font-size:17.5px}.sc{padding:16px 18px}.sbr{grid-template-columns:104px 1fr 42px}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch;margin:4px 0 28px}
+.hl{padding:6px 0}.ht{font-size:34px;line-height:1.15;margin:0 0 10px}.hp{margin:0 0 14px;font-size:16px;line-height:1.55;color:var(--ink2);max-width:620px}.hn{margin:0;font-size:13.5px;color:var(--muted)}
+.hm{padding:18px 20px;display:flex;flex-direction:column;gap:12px}.hm .sa{margin:0;font-size:18.5px}
+.hmt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hmt div{background:var(--bg);border-radius:10px;padding:11px 13px}.hmt b{display:block;font-size:23px;letter-spacing:-.02em}.hmt b span{font-size:13.5px;font-weight:500;color:var(--muted)}.hmt i{font-style:normal;font-size:13px;color:var(--ink2)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}.sh .lh{margin:0;font-size:22px;letter-spacing:-.01em}.sh>span{font-size:13.5px}
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cb{padding:16px 18px;display:flex;flex-direction:column;gap:9px}.cb .k{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.cb .k span:first-child{color:var(--accent-ink)}.cb.up .k span:first-child{color:var(--warn-ink)}.cb .k span:last-child{text-transform:none;letter-spacing:0;font-size:13px;white-space:nowrap}
+.cb h3{margin:0;font-size:16.5px;line-height:1.35;font-weight:600}.cb h3 a{color:var(--ink)}.cb .n{font-size:12.5px;color:var(--muted)}.cb .n b{color:var(--ink)}.cb .n b.now{color:var(--accent)}.cb.up .n b.now{color:var(--warn-ink)}
+.cb p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.sc2{position:relative;height:30px;margin:2px 7px 0}.sc2 .tr{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--line)}
+.sc2 .mv{position:absolute;top:13px;height:4px;background:var(--accent-soft)}.cb.up .sc2 .mv{background:var(--warn-bg)}
+.sc2 .rc{position:absolute;top:4px;width:2px;height:22px;margin-left:-1px;background:var(--ink)}
+.sc2 .d0,.sc2 .d1{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-sizing:border-box}
+.sc2 .d0{background:var(--card);border:2px solid var(--accent)}.sc2 .d1{background:var(--accent)}.cb.up .sc2 .d0{border-color:var(--warn-ink)}.cb.up .sc2 .d1{background:var(--warn-ink)}
+.lgd{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd .o{width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);box-sizing:border-box}.lgd .f{width:10px;height:10px;border-radius:50%;background:var(--accent)}.lgd .r{width:2px;height:12px;background:var(--ink)}
+.crossed{padding:18px 20px;margin-top:16px}.crossed h2{margin:0 0 12px;font-size:17px}.crg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 24px}
+.crg .tks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.crg .tks a{padding:4px 10px;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600;font-size:13px}.crg .tks a:hover{background:var(--hover);text-decoration:none}
+.works{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:18px 20px;margin-top:20px}.works h2{margin:0 0 6px;font-size:17px}.works p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2);max-width:780px}
+td .wk{font-weight:600}td .wk.big{color:var(--accent)}td .wk.bigup{color:var(--warn-ink)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:14px;margin-bottom:22px}.ht{font-size:27px}.hp{font-size:15px}}
+@media (max-width:600px){.chg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.chg::-webkit-scrollbar{display:none}.chg .cb{flex:0 0 82%;scroll-snap-align:start}
+.hmt b span{display:block;margin-top:2px}.hm{padding:16px}.hm .sa{font-size:17px}.hmt b{font-size:20px}.chg{gap:10px}.cb{padding:15px 16px}.sh .lh{font-size:19.5px}.crossed{padding:16px}}
 </style>
 <script>__MODEJS__</script>
 </head>
 <body>
 __NAV__
 <main class="wrap">
-  <section class="card sv" id="verdict"></section>
-  <div class="story" id="story"></div>
-  <h2 class="lh" id="listh"></h2>
+  <section class="hero" aria-label="What this site does">
+    <div class="hl">
+      <h1 class="h1 ht">What are stock prices betting on?</h1>
+      <p class="hp" id="heroP"></p>
+      <p class="hn">We describe what prices assume. We don’t make picks. <a href="learn.html">How it works</a></p>
+    </div>
+    <div class="card hm" id="mktcard"></div>
+  </section>
 
+  <section id="chsec" aria-labelledby="chh">
+    <div class="sh"><h2 id="chh" class="lh">What changed in the bets this week</h2><span class="muted" id="chsince"></span></div>
+    <div class="chg" id="chg"></div>
+    <div class="lgd" id="lgd"></div>
+  </section>
+
+  <section class="card crossed" id="crossed" aria-labelledby="crh"></section>
+
+  <div class="sh" style="margin-top:28px"><div><h2 class="lh" id="listh" style="margin-bottom:2px">The list</h2><p class="muted" style="margin:0;font-size:14px">Every company’s bet, side by side.</p></div></div>
   <div class="bar">
     <div class="l" role="group" aria-label="Lists" id="chips"></div>
     <div class="r">
@@ -80,7 +118,6 @@ __NAV__
       <input id="q" type="search" placeholder="Search ticker or name" style="width:220px">
     </div>
   </div>
-  <div class="muted" id="changes" style="font-size:13px;margin:-4px 0 10px"></div>
 
   <div class="card">
     <div class="tblbox"><table class="rank"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
@@ -88,9 +125,11 @@ __NAV__
     <div class="tblfoot"><span id="footnote"></span><button class="btn" id="more" style="height:34px;font-size:13px"></button></div>
   </div>
 
+  <section class="card works" id="works" aria-labelledby="wh"></section>
+
   <button type="button" class="deepbtn" id="aboutbtn" aria-expanded="false" aria-controls="about"><span>About this list: the rules, key numbers, history and download</span></button>
   <div id="about" hidden>
-    <div class="head" style="margin-bottom:12px"><div><h1 class="h1" id="h1" style="font-size:22px"></h1><p class="lede" id="lede"></p></div><a href="results.csv" style="font-size:14px;font-weight:500">Download CSV</a></div>
+    <div class="head" style="margin-bottom:12px"><div><h2 class="h1" id="h1" style="font-size:22px"></h2><p class="lede" id="lede"></p></div><a href="results.csv" style="font-size:14px;font-weight:500">Download CSV</a></div>
     <section class="kpis" aria-label="Key numbers" id="kpis"></section>
     <div class="card isnt" id="isnt"></div>
     <div class="card note" id="regime" style="margin-top:12px"></div>
@@ -98,7 +137,7 @@ __NAV__
   </div>
 
   <footer class="foot">
-    <span>Educational research, not investment advice. Free cash flow = operating cash flow − capex − stock-based comp. Banks, lenders, insurers and real estate excluded.</span>
+    <span>Describes what prices assume. Educational research, not investment advice. Free cash flow = operating cash flow − capex − stock-based comp. Banks, lenders, insurers and real estate excluded.</span>
     <span>Sources: SEC EDGAR filings · daily closes · 10-year Treasury yield</span>
   </footer>
 </main>
@@ -111,12 +150,14 @@ const pl = (x, d = 1) => x == null || !isFinite(x) ? '–' : (x * 100).toFixed(d
 const money = b => b == null ? '–' : b >= 1000 ? '$' + (b / 1000).toFixed(2) + 'T' : b >= 100 ? '$' + b.toFixed(0) + 'B' : '$' + b.toFixed(1) + 'B';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const n = x => (x || 0).toLocaleString();
-const TOPN = 25;
+const TOPN = matchMedia('(max-width:820px)').matches ? 10 : 25;
 const fd = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '–';
 const NEWS = (((META.changes || {}).new || {}).yield || []);
 const SHOW_NEW = NEWS.length > 0 && NEWS.length <= 10;   // on a list's first day everything is 'new': not worth flagging
 const state = { list: 'leaders', sort: 'yld', dir: -1, sector: '', q: '', all: false };
 try { const s = JSON.parse(sessionStorage.getItem('cc-home') || '{}'); Object.assign(state, s); } catch (e) {}
+if (!['leaders', 'gap', 'shortlist', 'all'].includes(state.list)) state.list = 'leaders';
+if (!['rank', 't', 'yld', 'rec', 'impl', 'wk', 'say'].includes(state.sort)) { state.sort = 'yld'; state.dir = -1; }
 const save = () => { try { sessionStorage.setItem('cc-home', JSON.stringify(state)); } catch (e) {} };
 
 // ---------- The story: a verdict and three questions, then the list ----------
@@ -125,46 +166,82 @@ const absLabel = c => {
   if (!(c.yld > 0) || g == null || !isFinite(g)) return null;
   return g <= 0 ? ['cheap', 'Cheap even with no growth'] : rec == null ? ['mid', 'Needs growth'] : g <= Math.max(0, rec) + 0.03 ? ['mid', 'Fair if growth holds'] : ['pricey', 'Needs to beat its record'];
 };
+const PREV = (META.bets_prev || {}).co || {}, SINCE = (META.bets_prev || {}).date;
+const LBL = { cheap: ['cheap', 'Cheap even with no growth'], fair: ['mid', 'Fair if growth holds'], beat: ['pricey', 'Needs to beat its record'], needs: ['mid', 'Needs growth'] };
+const labelKey = c => { const l = absLabel(c); return !l ? null : l[1].startsWith('Cheap') ? 'cheap' : l[1].startsWith('Fair') ? 'fair' : l[1].startsWith('Needs to') ? 'beat' : 'needs'; };
+const short = s => s.replace(/,?\s+(Inc\.?|Incorporated|Corp\.?|Corporation|Co\.?|Ltd\.?|plc|PLC|LP|L\.P\.|Holdings?|Group|N\.V\.|S\.A\.)$/i, '').replace(/,?\s+(Inc\.?|Corp\.?|Holdings?)$/i, '');
+const g1 = x => x == null || !isFinite(x) ? '–' : (x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(Math.abs(x) < 0.1 ? 1 : 0) + '%';
+// this week's change for each company: bet then vs now, price then vs now, label then vs now
+COS.forEach(c => { const p = PREV[c.t]; c.wk = p && c.impl != null && isFinite(c.impl) ? c.impl - p[0] : null; c.g0 = p ? p[0] : null; c.l0 = p ? p[1] : null; c.p0 = p ? p[2] : null; c.l1 = labelKey(c); });
 function renderStory() {
-  const M = META.market || {}, rf = R.rf, my = M.median_yield, Hh = M.hist, c = x => (x * 100).toFixed(1) + '¢';
-  const vsBond = my == null || rf == null ? '' : my < rf * 0.95 ? 'Right now, a safe bond pays more than the typical one.' : my > rf * 1.05 ? 'Right now, the typical one pays more than a safe bond.' : 'Right now, the typical one pays about what a safe bond does.';
-  document.getElementById('verdict').innerHTML = `<p class="sq">Today · ${new Date(META.asof + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</p>
-    <p class="sa">${n(COS.length)} businesses make lots of spare cash. ${vsBond}</p>
-    <p class="ss">Ranked by how much cash you get back each year for every $1 you pay. New here? <a href="learn.html">Start here</a>.</p>`;
-  const cards = [];
-  // 1. rates
-  if (G && G.hi && G.lo) {
-    const cut = (G.cutoff * 100).toFixed(0), P = x => Math.round(Math.abs(x * 100));
-    const a = G.high ? `Historically, yes. When bonds pay over ${cut}%, the most-cash group beat the least by ${P(G.hi.mean)}% a year.`
-      : `Historically, no. When bonds pay under ${cut}%, the most-cash group did ${P(G.lo.mean)}% a year worse than the least.`;
-    const mx = Math.max(Math.abs(G.hi.mean), Math.abs(G.lo.mean)) * 2.1;
-    const bar = (k, x, on) => `<div class="sbr${on ? ' on' : ''}"><span>${k}</span><span class="sbt dv"><span class="z"></span><i class="${x < 0 ? 'neg' : 'pos'}" style="${x < 0 ? 'right:50%' : 'left:50%'};width:${(Math.abs(x) / mx * 100).toFixed(1)}%"></i></span><b class="${x < 0 ? 'down' : 'up'}">${x > 0 ? '+' : '−'}${P(x)}%</b></div>`;
-    cards.push(`<section class="card sc"><p class="sq">1 · Is this a good time for cash-rich stocks?</p><p class="sa">${a}</p>
-      ${bar(`Bonds over ${cut}%`, G.hi.mean, G.high)}${bar(`Bonds under ${cut}%`, G.lo.mean, !G.high)}
-      <p class="ss">Today a bond pays ${(G.rf * 100).toFixed(1)}%. A pattern since ${G.start}, not a promise. <a href="backtest/">How we know</a></p></section>`);
-  }
-  // 2. the market
-  if (my != null) {
-    let a = '';
-    if (Hh) { const p = Hh.pct_cheaper_than; a = p < 0.25 ? 'Expensive by its own history.' : p > 0.75 ? 'Cheap by its own history.' : 'Normal for stocks.'; }
-    a += rf == null ? '' : my < rf * 0.95 ? ' Pricey next to bonds.' : my > rf * 1.05 ? ' Cheap next to bonds.' : ' About even with bonds.';
-    cards.push(`<section class="card sc"><p class="sq">${cards.length + 1} · Is the market expensive?</p><p class="sa">${a.trim()}</p>
-      ${Hh ? `<div id="mchart2"></div><p class="ss">Blue: the typical stock’s cash per $1 (${c(my)} today). Grey: a safe bond (${c(rf)}).</p>` : ''}</section>`);
-  }
-  // 3. is the list working?
+  const M = META.market || {}, rf = R.rf, my = M.median_yield, Hh = M.hist, c = x => (x * 100).toFixed(1) + '¢', P = x => Math.round(x * 100) + '%';
+  document.getElementById('heroP').textContent = `For ${n(COS.length)} US businesses that make real spare cash, we work out how fast each one’s cash must grow for today’s price to make sense, and put it next to how fast it has actually grown.`;
+  // the whole market
+  const usual = Hh && Hh.above_record ? median(Hh.above_record.filter(x => x != null)) : null;
+  const vsB = my == null || rf == null ? '' : my < rf * 0.95 ? 'Pricier than bonds' : my > rf * 1.05 ? 'Cheaper than bonds' : 'About even with bonds';
+  const ab = M.above_record, abTxt = ab == null ? '' : ab >= 0.5 ? `more than half are priced for more than their record` : `most are priced at or below their record`;
+  document.getElementById('mktcard').innerHTML = `<p class="sq">The whole market today · ${fd(META.asof)}</p>
+    <p class="sa">${[vsB, abTxt].filter(Boolean).join(', and ')}.</p>
+    <div class="hmt"><div><b>${my != null ? c(my) : '–'} ${rf != null ? `<span>vs ${c(rf)}</span>` : ''}</b><i>Typical cash per $1, vs a 10-year Treasury</i></div>
+    <div><b>${ab != null ? P(ab) : '–'} ${usual != null ? `<span>vs ${P(usual)} usual</span>` : ''}</b><i>Priced for more growth than their record</i></div></div>`;
+  renderChanges();
+  renderWorks();
+}
+function renderChanges() {
+  const sec = document.getElementById('chsec'), cr = document.getElementById('crossed');
+  const moved = COS.filter(c => c.wk != null && c.l1 && c.l0);
+  if (!SINCE || !moved.length) { sec.style.display = 'none'; cr.style.display = 'none'; return; }
+  document.getElementById('chsince').textContent = `Since ${fd(SINCE)} · the biggest moves`;
+  const crossed = c => c.l0 !== c.l1;
+  // three where the bet shrank most, one where it grew most; a label change counts as 2 extra points
+  const weight = c => Math.abs(c.wk) + (crossed(c) ? 0.02 : 0);
+  const down = moved.filter(c => c.wk < -0.003).sort((a, b) => weight(b) - weight(a)), up = moved.filter(c => c.wk > 0.003).sort((a, b) => weight(b) - weight(a));
+  const picks = down.slice(0, up.length ? 3 : 4).concat(up.slice(0, 1));
+  const priceChg = c => c.p0 ? c.price / c.p0 - 1 : null;
+  const card = c => {
+    const name = esc(short(c.name)), pc = priceChg(c), grew = c.wk > 0, rec = c.rec;
+    let k, h, p;
+    if (!grew && c.l1 === 'cheap' && c.l0 !== 'cheap') {
+      k = c.impl < 0 ? 'Now priced to shrink' : 'Now priced for no growth';
+      h = c.impl < -0.0049 ? `${name}’s price assumes its cash shrinks ${g1(-c.impl)} a year` : `${name}’s price now assumes no growth at all`;
+      p = rec == null ? 'The price now asks for nothing beyond today’s cash.' : rec <= 0.01 ? `Its cash has been about flat. The price now asks for less than that.` : `Its cash has grown ${g1(rec)} a year. The price now asks for none of that.`;
+    } else if (!grew && c.l1 === 'beat') {
+      k = 'Bet shrank, still big'; h = `${name} still needs ${g1(c.impl)} a year`;
+      p = rec > 0.01 && c.impl / rec >= 1.5 ? `Even after the fall, the price needs about ${(c.impl / rec).toFixed(1).replace('.0', '')} times its past pace of ${g1(rec)}.` : `Even after the fall, the price needs more than its record of ${g1(rec)}.`;
+    } else if (!grew) {
+      k = 'Bet shrank'; h = `${name} now needs ${g1(c.impl)} a year, down from ${g1(c.g0)}`;
+      p = rec != null && rec > c.impl ? `Its cash has grown ${g1(rec)} a year, so the price now assumes a slowdown.` : `That’s still a little above its record of ${g1(rec)}.`;
+    } else if (c.l1 === 'beat' && c.l0 !== 'beat') {
+      k = 'Bet grew past its record'; h = `${name} now needs more than it has ever grown`;
+      p = 'The price rose faster than the business, so the bet moved above its record.';
+    } else {
+      k = 'Bet grew'; h = `${name} now needs ${g1(c.impl)} a year, up from ${g1(c.g0)}`;
+      p = rec != null && c.impl > rec ? `Its record is ${g1(rec)}, so the price asks for more than the past.` : `Still within its record of ${g1(rec)}.`;
+    }
+    // a small scale fitted to this company: last week's bet, today's bet, its record
+    const vals = [c.g0, c.impl, rec].filter(x => x != null && isFinite(x));
+    const lo = Math.min(0, ...vals) - 0.02, hi = Math.max(...vals) + 0.03, X = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
+    const a0 = Math.min(c.g0, c.impl), a1 = Math.max(c.g0, c.impl), L = LBL[c.l1];
+    return `<article class="card cb${grew ? ' up' : ''}"><div class="k"><span>${k}</span>${pc != null ? `<span class="${pc < 0 ? 'down' : 'up'}">Price ${pct(pc, 0)}</span>` : ''}</div>
+      <h3><a href="company.html#${c.t}">${h}</a></h3>
+      <div class="sc2" role="img" aria-label="Growth the price needs went from ${g1(c.g0)} to ${g1(c.impl)} a year${rec != null ? `; the company’s record is ${g1(rec)}` : ''}"><span class="tr"></span><span class="mv" style="left:${X(a0)}%;width:${(X(a1) - X(a0)).toFixed(1)}%"></span>${rec != null ? `<span class="rc" style="left:${X(rec)}%"></span>` : ''}<span class="d0" style="left:${X(c.g0)}%"></span><span class="d1" style="left:${X(c.impl)}%"></span></div>
+      <div class="n">Bet <b class="now">${g1(c.impl)}</b> (was ${g1(c.g0)})${rec != null ? ` · record <b>${g1(rec)}</b>` : ''}</div>
+      <p>${p}</p><div><span class="cue ${L[0]}">${L[1]}</span></div></article>`;
+  };
+  document.getElementById('chg').innerHTML = picks.map(card).join('');
+  document.getElementById('lgd').innerHTML = (matchMedia('(max-width:600px)').matches && picks.length > 1 ? '<span>Swipe for more →</span>' : '') + '<span><i class="o"></i>Last week’s bet</span><span><i class="f"></i>Today’s bet</span><span><i class="r"></i>The company’s record</span><span>Each scale fits its company</span>';
+  const groups = [['cheap', 'Now cheap even with no growth'], ['fair', 'Now fair if growth holds'], ['beat', 'Now needs to beat its record']]
+    .map(([k, t]) => [k, t, moved.filter(c => crossed(c) && c.l1 === k).sort((a, b) => a.wk - b.wk)]).filter(g => g[2].length);
+  cr.style.display = groups.length ? '' : 'none';
+  cr.innerHTML = `<h2 id="crh">Crossed a line this week</h2><div class="crg">${groups.map(([k, t, cs]) =>
+    `<div><span class="cue ${LBL[k][0]}">${t}</span> <span class="muted" style="font-size:13px">${cs.length}</span><div class="tks">${cs.map(c => `<a href="company.html#${c.t}" data-tip="${esc(short(c.name))}: bet ${g1(c.g0)} → ${g1(c.impl)}">${c.t}</a>`).join('')}</div></div>`).join('')}</div>`;
+}
+function renderWorks() {
   const tg = (T.groups || []).find(g => g.group === 'yield'), td = tg && tg.h && tg.h.todate;
   const started = T.started ? new Date(T.started + 'T12:00:00') : null, months = started ? (Date.now() - started) / 2.63e9 : 0;
-  let a3, s3 = '';
-  if (td && td.n) {
-    const pts = Math.abs(td.avg * 100).toFixed(1), side = td.avg >= 0 ? 'ahead of' : 'behind';
-    a3 = months < 6 ? `Too early to tell: ${td.n} picks so far, ${pts} pts ${side} the S&amp;P 500.` : `${td.n} picks so far, ${pts} pts ${side} the S&amp;P 500 on average.`;
-    s3 = `Every pick is logged the day it appears and checked after 1, 3, 6 and 12 months. <a href="track.html">Track record</a>`;
-  } else { a3 = 'Tracking started recently. The first results are on the way.'; s3 = '<a href="track.html">Track record</a>'; }
-  cards.push(`<section class="card sc"><p class="sq">${cards.length + 1} · Is this list working so far?</p><p class="sa">${a3}</p><p class="ss">${s3}</p></section>`);
-  document.getElementById('story').innerHTML = cards.join('');
-  if (Hh) chartMarket(Hh, my, rf, 'mchart2', true);
-  const lead = COS.filter(c => c.lists.leaders).length;
-  document.getElementById('listh').textContent = state.list === 'leaders' ? `The ${lead} that give the most cash per $1` : 'The companies';
+  const live = td && td.n ? `${months < 6 ? 'Too early to tell live' : 'Live so far'}: ${n(td.n)} companies logged, ${Math.abs(td.avg * 100).toFixed(1)} pts ${td.avg >= 0 ? 'ahead of' : 'behind'} the S&amp;P 500.` : 'Live tracking has just started.';
+  const hist = G && G.hi && G.lo ? ` Over ${new Date().getFullYear() - Number(G.start)} years, ranking by cash per $1 helped only when bonds paid over ${(G.cutoff * 100).toFixed(0)}%. They pay ${(G.rf * 100).toFixed(1)}% today.` : '';
+  document.getElementById('works').innerHTML = `<div><h2 id="wh">Does looking at bets this way work?</h2><p>${live}${hist}</p></div><a href="track.html" style="font-size:14px;font-weight:600;white-space:nowrap">See the evidence, good and bad →</a>`;
 }
 function renderTop() {
 renderStory();
@@ -255,10 +332,11 @@ drawMarket();
 let mt; window.addEventListener('resize', () => { clearTimeout(mt); mt = setTimeout(() => { drawMarket(); const M = META.market || {}; if (M.hist) chartMarket(M.hist, M.median_yield, R.rf, 'mchart2', true); }, 150); });
 document.getElementById('aboutbtn').onclick = () => { const d = document.getElementById('about'), b = document.getElementById('aboutbtn'), o = d.hidden; d.hidden = !o; b.setAttribute('aria-expanded', o); if (o) drawMarket(); };
 
-const LISTS = [['shortlist', c => c.lists.shortlist], ['leaders', c => c.lists.leaders], ['all', c => true], ['drop', c => c.lists.drop], ['gap', c => c.lists.gap], ['insiders', c => c.lists.insiders]];
-const COLS = [['rank', c => c.rank, 1], ['t', c => c.t, 1], ['sector', c => c.sector, 1], ['yld', c => c.yld, -1], ['pfcf', c => c.pfcf, 1],
-  ['margin', c => c.margin, -1], ['rec', c => c.rec, -1], ['impl', c => c.impl, 1], ['mcap', c => c.mcap, -1], ['m1', c => c.m1, 1], ['notes', null, 0]];
-const colLabel = k => k === 'rank' ? '#' : k === 't' ? 'Company' : k === 'notes' ? 'Notes' : CC.L(k);
+const LISTS = [['leaders', c => c.lists.leaders], ['gap', c => c.lists.gap], ['shortlist', c => c.lists.shortlist], ['all', c => true]];
+const SAYORD = { cheap: 0, fair: 1, needs: 2, beat: 3 };
+const COLS = [['rank', c => c.rank, 1], ['t', c => c.t, 1], ['yld', c => c.yld, -1], ['rec', c => c.rec, -1], ['impl', c => c.impl, 1],
+  ['wk', c => c.wk, 1], ['say', c => c.l1 == null ? null : SAYORD[c.l1], 1]];
+const colLabel = k => k === 'rank' ? '#' : k === 't' ? 'Company' : k === 'wk' ? 'Bet this week' : k === 'say' ? 'What the price says' : CC.L(k);
 
 const sectors = [...new Set(COS.map(c => c.sector))].sort();
 document.getElementById('sector').innerHTML = '<option value="">All sectors</option>' + sectors.map(s => `<option${s === state.sector ? ' selected' : ''}>${esc(s)}</option>`).join('');
@@ -270,26 +348,23 @@ function rowsNow() {
   const lst = LISTS.find(l => l[0] === state.list) || LISTS[0];
   let rs = COS.filter(lst[1]).filter(c => !state.sector || c.sector === state.sector)
     .filter(c => !state.q || c.t.toLowerCase().includes(state.q) || c.name.toLowerCase().includes(state.q));
-  const col = COLS.find(c => c[0] === state.sort) || COLS[3];
+  const col = COLS.find(c => c[0] === state.sort) || COLS[2];
   rs.sort((a, b) => { const x = col[1](a), y = col[1](b);
     if (x == null) return 1; if (y == null) return -1;
     return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.dir; });
   return rs;
 }
 const emptyMsg = () => state.list === 'shortlist' && !state.q && !state.sector
-  ? 'Nothing on the shortlist today. It takes a sharp fall and a price below the company’s own record at the same time, so some days it’s empty.'
+  ? 'No bets shrank sharply today. It takes a sharp fall that leaves the price below the company’s own record, so some days there are none.'
   : 'No companies match.';
 function render() {
   save();
   document.getElementById('chips').innerHTML = LISTS.map(([id, f]) =>
     `<button class="chip" aria-pressed="${state.list === id}" data-l="${id}" data-tip="${CC.def(id).replace(/"/g, '&quot;')}">${CC.L(id)}<span>${COS.filter(f).length}</span></button>`).join('');
   document.querySelectorAll('#chips .chip').forEach(b => b.onclick = () => { state.list = b.dataset.l; state.all = false; render(); });
-  const ch = META.changes || {}, nw = (ch.new || {}).yield || [], dr = (ch.dropped || {}).yield || [];
-  document.getElementById('changes').innerHTML = state.list === 'leaders' && ch.prev_date && SHOW_NEW && (nw.length || dr.length)
-    ? `Since ${fd(ch.prev_date)}: ` + [nw.length ? `<b class="acc">${nw.length} new</b> (${nw.join(', ')})` : '', dr.length ? `${dr.length} dropped off (${dr.join(', ')})` : ''].filter(Boolean).join(' · ') : '';
   document.getElementById('thead').innerHTML = COLS.map(([k, , dir]) => {
     const on = state.sort === k, label = colLabel(k);
-    return `<th scope="col">${dir ? `<button data-k="${k}" ${on ? `aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${label}${on ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</button>` : `<span style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">${label}</span>`}${['rank', 't', 'notes'].includes(k) ? '' : CC.info(k)}</th>`;
+    return `<th scope="col">${dir ? `<button data-k="${k}" ${on ? `aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${label}${on ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</button>` : `<span style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">${label}</span>`}${['rank', 't', 'wk', 'say'].includes(k) ? '' : CC.info(k)}</th>`;
   }).join('');
   document.querySelectorAll('#thead button').forEach(b => b.onclick = () => {
     const k = b.dataset.k, col = COLS.find(c => c[0] === k);
@@ -298,24 +373,21 @@ function render() {
   });
   const all = rowsNow(), rs = state.all ? all : all.slice(0, TOPN), plainM = CC.mode === 'plain';
   const maxY = Math.max(...COS.map(c => c.yld || 0), 0.01);
-  const tags = c => (c.isNew && SHOW_NEW && state.list === 'leaders' ? '<span class="tag new">New</span> ' : '') + c.tags.map(([t, k]) => `<span class="tag ${k}" data-tip="${CC.def(t).replace(/"/g, '&quot;')}" tabindex="0">${CC.L(t)}</span>`).join(' ');
+  const wkCell = c => c.wk == null ? '<span class="faint">–</span>' : `<span class="wk${c.wk <= -0.02 ? ' big' : c.wk >= 0.02 ? ' bigup' : ''}">${c.wk > 0 ? '+' : c.wk < 0 ? '−' : ''}${Math.abs(c.wk * 100).toFixed(1)}</span>`;
+  const say = c => { const L = c.l1 && LBL[c.l1]; return (c.lists.shortlist ? '<span class="tag new">Bet just shrank</span> ' : '') + (L ? `<span class="cue ${L[0]}">${L[1]}</span>` : ''); };
   document.getElementById('tbody').innerHTML = rs.map(c => `<tr data-t="${c.t}">
     <td class="faint">${c.rank}</td>
-    <td><a class="tk" href="company.html#${c.t}">${c.t}</a><span class="nm">${esc(c.name)}</span></td>
-    <td class="muted">${esc(c.sector)}</td>
+    <td><a class="tk" href="company.html#${c.t}">${c.t}</a><span class="nm">${esc(short(c.name))}</span></td>
     <td><span class="yb"><i style="width:${Math.max(2, Math.round((c.yld || 0) / maxY * 100))}%"></i></span><b>${plainM && c.yld != null ? (c.yld * 100).toFixed(1) + '¢' : pl(c.yld)}</b></td>
-    <td>${c.pfcf != null ? c.pfcf.toFixed(1) + (plainM ? ' yrs' : '×') : '–'}</td>
-    <td>${plainM && c.margin != null ? Math.round(c.margin * 100) + '¢' : pl(c.margin, 0)}</td>
     <td>${pct(c.rec)}</td>
     <td class="acc" style="font-weight:600">${pct(c.impl)}</td>
-    <td>${money(c.mcap)}</td>
-    <td class="${c.m1 != null && c.m1 <= -0.10 ? 'down' : 'muted'}" style="${c.m1 != null && c.m1 <= -0.10 ? 'font-weight:600' : ''}">${pct(c.m1)}</td>
-    <td>${tags(c)}</td></tr>`).join('') || `<tr><td colspan="11" class="muted" style="text-align:left;padding:24px 18px">${emptyMsg()}</td></tr>`;
+    <td>${wkCell(c)}</td>
+    <td>${say(c)}</td></tr>`).join('') || `<tr><td colspan="7" class="muted" style="text-align:left;padding:24px 18px">${emptyMsg()}</td></tr>`;
   document.querySelectorAll('#tbody tr[data-t]').forEach(tr => tr.onclick = e => { if (e.target.tagName !== 'A') location.href = 'company.html#' + tr.dataset.t; });
   document.getElementById('cards').innerHTML = rs.map(c => `<a class="card cardrow" href="company.html#${c.t}">
       <span class="faint" style="width:22px;font-size:12px">${c.rank}</span>
       <span style="flex:1;min-width:0"><span style="font-weight:700">${c.t}</span> <span class="muted" style="font-size:13px">${esc(c.name)}</span>
-        <span style="display:block;margin-top:5px">${c.lists.shortlist ? '<span class="tag new">Shortlist</span> ' : ''}${(l => l ? `<span class="cue ${l[0]}">${l[1]}</span>` : '')(absLabel(c))}</span></span></span>
+        <span style="display:block;margin-top:5px">${say(c)}</span><span class="muted" style="display:block;font-size:12px;margin-top:4px">Bet ${pct(c.impl)} · record ${pct(c.rec)}</span></span></span>
       <span style="text-align:right"><b style="font-size:17px">${CC.mode === 'plain' && c.yld != null ? Math.round(c.yld * 100) + '¢' : pl(c.yld)}</b><span class="faint" style="display:block;font-size:11px">${CC.mode === 'plain' ? 'cash per $1' : 'FCF yield'}</span></span></a>`).join('') || `<p class="muted" style="padding:16px 4px;font-size:14px">${emptyMsg()}</p>`;
   const lst = LISTS.find(l => l[0] === state.list);
   document.getElementById('footnote').innerHTML = CC.mode === 'plain'
@@ -324,7 +396,6 @@ function render() {
   const more = document.getElementById('more');
   more.style.display = all.length > TOPN ? '' : 'none';
   more.textContent = state.all ? 'Show top ' + TOPN : 'Show all ' + all.length;
-  const lh = document.getElementById('listh'); if (lh) lh.textContent = state.list === 'leaders' ? `The ${all.length} that give the most cash per $1` : (CC.L(state.list) || 'The companies');
 }
 renderTop();
 render();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cash Compounders · Track record</title>
+<title>Cash Compounders · Does it work?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@ table.trk td .cv{text-align:right}table.trk td.nil .v{display:none}table.trk td.
 .sv{padding:20px 22px;margin-bottom:16px}.sq{margin:0;font-size:12.5px;font-weight:600;color:var(--muted)}
 .sa{margin:8px 0 12px;font-size:19px;font-weight:600;line-height:1.35;color:var(--ink)}.sv .sa{font-size:22px;margin:8px 0 6px}
 .ss{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}.sv .ss{font-size:14px}
-.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.sc{padding:18px 20px}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}.sc{padding:18px 20px}
 .hb{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:10px;font-size:13px;margin:8px 0}.hb b{text-align:right}.hb .nn{font-style:normal;color:var(--faint);font-size:11.5px}
 .hbt{position:relative;height:12px;background:var(--line);border-radius:3px}.hbt .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--faint)}
 .hbt i{position:absolute;top:0;bottom:0}.hbt i.neg{background:var(--down);border-radius:3px 0 0 3px}.hbt i.pos{background:var(--up);border-radius:0 3px 3px 0}
@@ -31,16 +31,18 @@ table.trk td .cv{text-align:right}table.trk td.nil .v{display:none}table.trk td.
 .deepbtn{display:flex;justify-content:space-between;align-items:center;width:100%;margin:4px 0 20px;padding:16px 20px;border:1px solid var(--border);border-radius:12px;background:var(--card);font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
 .deepbtn::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 12px;flex:none}
 .deepbtn[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-2px}
+@media (max-width:1000px){.story{grid-template-columns:1fr 1fr}#hist{grid-column:1/-1}}
 @media (max-width:760px){.story{grid-template-columns:1fr;gap:12px}.sv{padding:18px}.sv .sa{font-size:19.5px}.sa{font-size:17.5px}.sc{padding:16px 18px}.hb{grid-template-columns:132px 1fr 40px}}
 </style>
 </head>
 <body>
 __NAV__
 <main class="wrap">
-  <section class="card sv"><p class="sq">Track record · live since <span id="since"></span></p><p class="sa" id="vd"></p><p class="ss">Every pick is logged the day it appears and compared with the S&amp;P 500, dividends included. Results are frozen once measured; nothing is back-filled.</p></section>
+  <section class="card sv"><p class="sq">Does looking at bets this way work? · live since <span id="since"></span></p><p class="sa" id="vd"></p><p class="ss">Every pick is logged the day it appears and compared with the S&amp;P 500, dividends included. Results are frozen once measured; nothing is back-filled.</p></section>
   <div class="story">
     <section class="card sc"><p class="sq">1 · How are the picks doing so far?</p><p class="sa" id="a1"></p><div id="v1"></div><p class="ss">Average gap vs. the S&amp;P 500 since each pick was logged.</p></section>
     <section class="card sc"><p class="sq">2 · When will we know?</p><p class="sa" id="a2"></p><div id="v2"></div><p class="ss">One month says little. Twelve months starts to mean something.</p></section>
+    <section class="card sc" id="hist"><p class="sq">3 · What do 12 years of history say?</p><p class="sa" id="a3"></p><div id="v3"></div><p class="ss" id="s3"></p></section>
   </div>
   <button type="button" class="deepbtn" id="deepbtn" aria-expanded="false" aria-controls="deep"><span>Dig deeper: every list at every horizon, and the full log</span></button>
   <div id="deep" hidden>
@@ -60,7 +62,7 @@ const META = __META__;
 const T = META.track || {}, G = T.groups || [];
 const fd = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '–';
 
-const names = { yield: ['Cash-yield leaders', 'Top fifth of the quality universe by FCF yield'], shortlist: ['Shortlist', 'Priced below its record, plus a sharp drop or insider buying'], watchlist: ['Priced below its record', 'Price implies growth well under its record, no recent drop'], triggered: ['Fell sharply, no gap', 'A sharp drop, but the price still assumes healthy growth'] };
+const names = { yield: ['Cash-yield leaders', 'Top fifth of the quality universe by FCF yield'], shortlist: ['Bet just shrank', 'Priced below its record, plus a sharp drop or insider buying'], watchlist: ['Priced below its record', 'Price implies growth well under its record, no recent drop'], triggered: ['Fell sharply, no gap', 'A sharp drop, but the price still assumes healthy growth'] };
 const H = [['todate', 'To date'], ['1m', '1 month'], ['3m', '3 months'], ['6m', '6 months'], ['12m', '12 months']];
 document.getElementById('lede').textContent = T.started
   ? `Is the ranking actually working? Tracking since ${fd(T.started)}: ${(T.n || 0).toLocaleString()} entries so far.` + (T.next ? ` The first ${T.next.h.replace('m', '-month')} results arrive on ${fd(T.next.date)}.` : '')
@@ -95,6 +97,16 @@ document.getElementById('trk').innerHTML = '<tr><th>List</th>' + H.map(h => `<th
       ${marks.map(([d, k], i) => `<span class="tm${d <= Date.now() ? ' done' : ''}" style="left:${X(d).toFixed(1)}%"><b></b>${i === 0 ? '' : `<em class="${i === 4 ? 'r' : ''}">${k}<br>${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</em>`}</span>`).join('')}
       <span class="tnow" style="left:${X(Date.now()).toFixed(1)}%">today</span></div>`;
   }
+  // 12 years of history, from the backtest
+  const RG = META.regime;
+  if (RG && RG.hi && RG.lo) {
+    const cut = (RG.cutoff * 100).toFixed(0), P = x => Math.round(Math.abs(x * 100));
+    document.getElementById('a3').textContent = `It depended on bonds. When they paid over ${cut}%, the most-cash fifth beat the least by ${P(RG.hi.mean)}% a year; when they paid less, it lost by ${P(RG.lo.mean)}%.`;
+    const mx = Math.max(Math.abs(RG.hi.mean), Math.abs(RG.lo.mean)) * 1.1;
+    const bar = (k, x) => `<div class="hb"><span>${k}</span><span class="hbt"><span class="z"></span><i class="${x < 0 ? 'neg' : 'pos'}" style="${x < 0 ? 'right:50%' : 'left:50%'};width:${(Math.abs(x) / mx * 50).toFixed(1)}%"></i></span><b class="${x < 0 ? 'down' : 'up'}">${x > 0 ? '+' : '−'}${P(x)}</b></div>`;
+    document.getElementById('v3').innerHTML = bar(`Bonds over ${cut}%`, RG.hi.mean) + bar(`Bonds under ${cut}%`, RG.lo.mean);
+    document.getElementById('s3').innerHTML = `Bonds pay ${(RG.rf * 100).toFixed(1)}% today. A pattern since ${RG.start}, not a promise. <a href="backtest/">The full 12-year backtest</a>`;
+  } else document.getElementById('hist').style.display = 'none';
   const db = document.getElementById('deepbtn');
   db.onclick = () => { const d = document.getElementById('deep'), o = d.hidden; d.hidden = !o; db.setAttribute('aria-expanded', o); };
 })();

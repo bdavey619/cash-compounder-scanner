@@ -625,7 +625,7 @@ def write_results(out: Path, res: dict) -> None:
     tpl = (Path(__file__).parent / "backtest_template.html").read_text()
     from .site import NAV_CSS, nav
     asof = res.get("meta", {}).get("generated", "")[:10]
-    page = tpl.replace("__NAVCSS__", NAV_CSS).replace("__NAV__", nav("Backtest", "Backtest run " + _nice_date(asof), prefix="../"))
+    page = tpl.replace("__NAVCSS__", NAV_CSS).replace("__NAV__", nav("Does it work?", "Backtest run " + _nice_date(asof), prefix="../"))
     (out / "index.html").write_text(page.replace("__DATA__", json.dumps(res, separators=(",", ":")).replace("</", "<\\/")))
 
 

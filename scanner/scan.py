@@ -221,9 +221,17 @@ def run(fetcher, asof: date, out_dir: Path, cache_dir: Path | None, limit: int |
     log(f"track record: +{added} new entries today, {track['n']} total since {track['started']}"
         + (f" ({len(need)} extra price lookups)" if need else ""))
 
+    # 8. A short history of each company's bet, so the pages can say what changed this week
+    from . import bets as B
+    bets_path = ledger_path.parent / "bets.json" if ledger_path else None
+    bet_hist = B.record(B.load(bets_path), asof.isoformat(), B.snapshot(priced))
+    if bets_path:
+        B.save(bets_path, bet_hist)
+    bets_prev = B.prev_for_site(bet_hist, asof.isoformat())
+
     meta = {"asof": asof.isoformat(), "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "config": {k: getattr(C, k) for k in dir(C) if k.isupper()}, "funnel": funnel, "market": meta_market,
-            "rates": rates, "track": track, "changes": changes, "regime": regime, "market": market}
+            "rates": rates, "track": track, "changes": changes, "regime": regime, "market": market, "bets_prev": bets_prev}
     write_outputs(out_dir, meta, shortlist, triggered_only, gap_only, priced, leaders, lookup_rows)
     (out_dir / "track").mkdir(exist_ok=True)
     T.write_csv(out_dir / "track" / "track_record.csv", ledger)
