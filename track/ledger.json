@@ -7434,7 +7434,7 @@
 ],
 "lists":{
 "prev":{
-"date":"2026-12-31",
+"date":"2027-01-01",
 "yield":[
 "ADBE",
 "AGX",
@@ -7478,7 +7478,6 @@
 ],
 "watchlist":[
 "ADBE",
-"ADSK",
 "AGX",
 "ALSN",
 "AYI",
@@ -7515,14 +7514,14 @@
 ],
 "triggered":[
 "BSY",
+"CDNS",
 "CRM",
 "ENTG",
-"FISV",
 "LRCX"
 ]
 },
 "cur":{
-"date":"2027-01-01",
+"date":"2027-01-02",
 "yield":[
 "ADBE",
 "AGX",

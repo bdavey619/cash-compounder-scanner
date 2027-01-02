@@ -1,7 +1,7 @@
 {
  "meta": {
-  "asof": "2027-01-01",
-  "generated": "2027-01-01 04:13 UTC",
+  "asof": "2027-01-02",
+  "generated": "2027-01-02 03:37 UTC",
   "config": {
    "COMMODITY_SIC": [
     [
@@ -721,7 +721,7 @@
   },
   "track": {
    "started": "2026-11-09",
-   "asof": "2027-01-01",
+   "asof": "2027-01-02",
    "n": 335,
    "groups": [
     {
@@ -855,24 +855,18 @@
    }
   },
   "changes": {
-   "prev_date": "2026-12-31",
+   "prev_date": "2027-01-01",
    "new": {
     "yield": [],
     "shortlist": [],
     "watchlist": [],
-    "triggered": [
-     "CDNS"
-    ]
+    "triggered": []
    },
    "dropped": {
     "yield": [],
     "shortlist": [],
-    "watchlist": [
-     "ADSK"
-    ],
-    "triggered": [
-     "FISV"
-    ]
+    "watchlist": [],
+    "triggered": []
    }
   },
   "regime": {
@@ -904,7 +898,7 @@
    "gap_drop_mean": 0.0428
   },
   "bets_prev": {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "co": {
     "A": [
      0.1597,
@@ -14354,9 +14348,7 @@
    "ticker": "CDNS",
    "name": "CADENCE DESIGN SYSTEMS INC",
    "cik": 813672,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0166,
    "fcf_base_bn": 1.2206,
    "base_kind": "latest",
@@ -40110,9 +40102,7 @@
    "ticker": "CDNS",
    "name": "CADENCE DESIGN SYSTEMS INC",
    "cik": 813672,
-   "new_in": [
-    "triggered"
-   ],
+   "new_in": [],
    "fcf_yield": 0.0166,
    "fcf_base_bn": 1.2206,
    "base_kind": "latest",
